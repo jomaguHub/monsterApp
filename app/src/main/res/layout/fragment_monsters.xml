@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="com.example.monstersapp.network.LoadingState" />
+
+        <variable
+            name="viewModel"
+            type="com.example.monstersapp.viewmodel.MonstersViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".MonstersFragment">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingBottom="@dimen/button_start_battle_height">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                tools:context=".MonstersFragment">
+
+                <TextView
+                    android:id="@+id/textview_battle_of_monsters"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/default_fragment_side_padding"
+                    android:layout_marginTop="@dimen/default_fragment_top_padding"
+                    android:includeFontPadding="false"
+                    android:text="@string/battle_of_monsters"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/battle_of_monsters_size"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/textview_select_monster"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/select_your_monster_margin"
+                    android:includeFontPadding="false"
+                    android:text="@string/select_monsters"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/select_your_monster_size"
+                    app:layout_constraintStart_toStartOf="@id/textview_battle_of_monsters"
+                    app:layout_constraintTop_toBottomOf="@id/textview_battle_of_monsters" />
+
+                <ProgressBar
+                    android:id="@+id/progress_monsters"
+                    android:layout_width="@dimen/progress_monsters_size"
+                    android:layout_height="@dimen/progress_monsters_size"
+                    android:layout_marginTop="@dimen/progress_monsters_margin"
+                    android:indeterminate="true"
+                    android:padding="@dimen/progress_monsters_padding"
+                    android:visibility="@{viewModel.state == LoadingState.Loading ? View.VISIBLE : View.INVISIBLE}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/textview_select_monster" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerview_monsters"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/recycler_monsters_margin"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/default_fragment_side_padding"
+                    android:paddingTop="@dimen/recycler_monsters_padding_top"
+                    android:paddingEnd="@dimen/default_fragment_side_padding"
+                    android:paddingBottom="@dimen/recycler_monsters_padding_bottom"
+                    android:visibility="@{viewModel.state == LoadingState.Loaded ? View.VISIBLE : View.INVISIBLE}"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/textview_select_monster"
+                    tools:listitem="@layout/list_item_monster_condensed" />
+
+                <HorizontalScrollView
+                    android:id="@+id/scroll_selected_monsters"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/scroll_selected_monsters_margin"
+                    android:clipToPadding="false"
+                    android:paddingStart="@dimen/scroll_selected_monsters_padding_start"
+                    android:paddingEnd="@dimen/scroll_selected_monsters_padding_end"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/progress_monsters">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="@dimen/selected_monsters_container_margin_end"
+                        android:clipToPadding="false"
+                        android:paddingStart="@dimen/selected_monsters_container_padding_start"
+                        android:paddingTop="@dimen/selected_monsters_container_padding_top"
+                        android:paddingEnd="@dimen/selected_monsters_container_padding_end"
+                        android:paddingBottom="@dimen/selected_monsters_container_padding_bottom">
+
+                        <include
+                            android:id="@+id/my_monster"
+                            layout="@layout/card_monster_details"
+                            app:defaultText="@{@string/player}"
+                            app:monster="@{viewModel.playerMonster}" />
+
+                        <include
+                            android:id="@+id/enemy_monster"
+                            layout="@layout/card_monster_details"
+                            android:layout_width="@dimen/monster_card_width"
+                            android:layout_height="@dimen/monster_card_height"
+                            android:layout_marginStart="@dimen/monster_card_margin_start"
+                            app:defaultText="@{@string/computer}"
+                            app:monster="@{viewModel.attackerMonster}" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <Button
+            android:id="@+id/button_start_battle"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_start_battle_height"
+            android:layout_marginHorizontal="@dimen/default_fragment_side_padding"
+            android:enabled="@{viewModel.playerMonster != null}"
+            android:text="@string/start_battle"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/color_states_green_button"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:textAllCaps="false" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

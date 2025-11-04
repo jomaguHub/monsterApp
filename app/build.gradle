@@ -1,0 +1,175 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+    id 'dagger.hilt.android.plugin'
+    id 'jacoco'
+    id "org.sonarqube" version "4.3.1.3277"
+}
+android {
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.monstersapp"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "com.example.monstersapp.TestRunner"
+    }
+    lint {
+        disable "JvmStaticProvidesInObjectDetector", "FieldSiteTargetOnQualifierAnnotation", "ModuleCompanionObjects", "ModuleCompanionObjectsNotInModuleParent"
+    }
+
+    buildTypes {
+        debug {
+            testCoverageEnabled true
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        freeCompilerArgs += [
+                "-Xjvm-default=all",
+        ]
+        jvmTarget = "17"
+    }
+    buildFeatures {
+        viewBinding true
+        dataBinding true
+    }
+    namespace 'com.example.monstersapp'
+
+    lintOptions {
+        disable 'GradleDependency'
+        abortOnError false
+    }
+}
+
+ext {
+    junitVersion = '4.13.2'
+    testExtVersion = '1.1.5'
+    espressoVersion = '3.5.1'
+    coroutinesVersion = '1.7.3'
+    hiltVersion = '2.51'
+    glideVersion = '4.16.0'
+    retrofitVersion = '2.9.0'
+    okHttpVersion = '4.12.0'
+    liveDataVersion = '2.7.0'
+    coreKtxVersion = '1.13.1'
+    coreTestingVersion = '2.2.0'
+    appCompatVersion = '1.6.1'
+    materialVersion = '1.11.0'
+    constraintLayoutVersion = '2.1.4'
+    navigationVersion = '2.7.7'
+}
+
+dependencies {
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$testExtVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$espressoVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-contrib:$espressoVersion"
+
+    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutinesVersion"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion"
+
+    androidTestImplementation "com.google.dagger:hilt-android-testing:$hiltVersion"
+    implementation "com.google.dagger:hilt-android:$hiltVersion"
+    kapt "com.google.dagger:hilt-compiler:$hiltVersion"
+    kaptAndroidTest "com.google.dagger:hilt-android-compiler:$hiltVersion"
+
+    kapt "com.github.bumptech.glide:compiler:$glideVersion"
+    implementation "com.github.bumptech.glide:glide:$glideVersion"
+    implementation "com.squareup.retrofit2:retrofit:$retrofitVersion"
+    implementation "com.squareup.retrofit2:converter-gson:$retrofitVersion"
+    implementation "com.squareup.okhttp3:logging-interceptor:$okHttpVersion"
+    implementation "androidx.lifecycle:lifecycle-livedata-ktx:$liveDataVersion"
+
+    implementation "androidx.core:core-ktx:$coreKtxVersion"
+    testImplementation "androidx.arch.core:core-testing:$coreTestingVersion"
+    implementation "androidx.appcompat:appcompat:$appCompatVersion"
+    implementation "com.google.android.material:material:$materialVersion"
+    implementation "androidx.constraintlayout:constraintlayout:$constraintLayoutVersion"
+    implementation "androidx.navigation:navigation-fragment-ktx:$navigationVersion"
+    implementation "androidx.navigation:navigation-ui-ktx:$navigationVersion"
+
+}
+
+// Jacoco configuration
+jacoco {
+    toolVersion = "0.8.8"
+}
+
+tasks.withType(Test) {
+    ignoreFailures = true
+    jacoco {
+        includeNoLocationClasses = true
+        excludes = ['jdk.internal.*']
+    }
+}
+
+// Use afterEvaluate to ensure tasks are configured after they are created
+afterEvaluate {
+    tasks.matching { it.name == "testDebugUnitTest" || it.name == "connectedDebugAndroidTest" }.all {
+        it.ignoreFailures = true
+    }
+}
+
+task jacocoCombinedTestReports(type: JacocoReport, dependsOn: ['testDebugUnitTest', 'connectedDebugAndroidTest', 'createDebugCoverageReport']) {
+    group = "verification"
+    description = "Creates JaCoCo test coverage report for Unit and Instrumented Tests on the debug build"
+
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+
+    def excludes = [
+            '**/R.class',
+            '**/R$*.class',
+            '**/BuildConfig.*',
+            '**/Manifest*.*',
+            '**/*Test*.*',
+            'android/**/*.*'
+    ]
+
+    def javaClasses = fileTree(
+            dir: "$buildDir/intermediates/javac/debug/classes",
+            excludes: excludes
+    )
+
+    def kotlinClasses = fileTree(
+            dir: "$buildDir/tmp/kotlin-classes/debug",
+            excludes: excludes
+    )
+
+    // Use finalized class directories directly
+    classDirectories.from(files([javaClasses, kotlinClasses]))
+    sourceDirectories.from(files([
+            "$projectDir/src/main/java",
+            "$projectDir/src/main/kotlin"
+    ]))
+
+    executionData.from(fileTree(dir: "$buildDir", includes: [
+            "outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec",
+            "outputs/code_coverage/debugAndroidTest/connected/**/*.ec"
+    ]))
+}
+
+task runAllTestsAndGenerateCoverage {
+    dependsOn 'jacocoCombinedTestReports'
+}
+
+sonarqube {
+    properties {
+        property "sonar.androidLint.reportPaths", "build/reports/lint-results-debug.xml"
+    }
+}

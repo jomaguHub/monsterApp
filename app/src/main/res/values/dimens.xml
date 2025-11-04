@@ -1,0 +1,42 @@
+<resources>
+    <dimen  name="fab_margin">16dp</dimen>
+    <dimen name="default_fragment_side_padding">20dp</dimen>
+    <dimen name="default_fragment_top_padding">49dp</dimen>
+
+    <dimen name="monster_condensed_card_elevation">4dp</dimen>
+    <dimen name="monster_condensed_card_padding">6dp</dimen>
+    <dimen name="monster_condensed_image_width">136dp</dimen>
+    <dimen name="monster_condensed_image_height">99dp</dimen>
+    <dimen name="monster_condensed_card_corner_radius">7dp</dimen>
+    <dimen name="monster_condensed_name_margin">7dp</dimen>
+    <dimen name="monster_condensed_name_size">16sp</dimen>
+
+    <dimen name="monster_card_width">252dp</dimen>
+    <dimen name="monster_card_height">341dp</dimen>
+    <dimen name="monster_card_radius">7dp</dimen>
+    <dimen name="monster_card_elevation">4dp</dimen>
+    <dimen name="monster_card_padding">6dp</dimen>
+    <dimen name="monster_card_name_size">36sp</dimen>
+    <dimen name="button_start_battle_height">56dp</dimen>
+    <dimen name="battle_of_monsters_size">36sp</dimen>
+    <dimen name="select_your_monster_margin">27dp</dimen>
+    <dimen name="select_your_monster_size">24sp</dimen>
+    <dimen name="progress_monsters_size">144dp</dimen>
+    <dimen name="progress_monsters_margin">14dp</dimen>
+    <dimen name="progress_monsters_padding">40dp</dimen>
+    <dimen name="recycler_monsters_margin">14dp</dimen>
+    <dimen name="recycler_monsters_padding_top">2dp</dimen>
+    <dimen name="recycler_monsters_padding_bottom">5dp</dimen>
+    <dimen name="scroll_selected_monsters_margin">27dp</dimen>
+    <dimen name="scroll_selected_monsters_padding_start">16dp</dimen>
+    <dimen name="scroll_selected_monsters_padding_end">18dp</dimen>
+    <dimen name="selected_monsters_container_margin_end">200dp</dimen>
+    <dimen name="selected_monsters_container_padding_start">4dp</dimen>
+    <dimen name="selected_monsters_container_padding_top">2dp</dimen>
+    <dimen name="selected_monsters_container_padding_end">2dp</dimen>
+    <dimen name="selected_monsters_container_padding_bottom">5dp</dimen>
+    <dimen name="selected_monsters_margin">8dp</dimen>
+    <dimen name="monster_card_margin_start">28dp</dimen>
+    <dimen name="monster_title_size">22sp</dimen>
+    <dimen name="monster_description_size">12sp</dimen>
+</resources>

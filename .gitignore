@@ -1,0 +1,22 @@
+# .gitignore
+
+# IDEs
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local config
+local.properties
+
+# Node
+node_modules/
+
+# Logs
+*.log

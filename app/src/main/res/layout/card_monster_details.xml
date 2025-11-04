@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable
+            name="defaultText"
+            type="java.lang.String" />
+        <variable
+            name="monster"
+            type="com.example.monstersapp.model.Monster" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="@dimen/monster_card_width"
+        android:layout_height="@dimen/monster_card_height"
+        app:cardCornerRadius="@dimen/monster_card_radius"
+        app:cardElevation="@dimen/monster_card_elevation">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="@dimen/monster_card_padding">
+
+            <ImageView
+                android:id="@+id/ivMonster"
+                android:layout_width="match_parent"
+                android:layout_height="148dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginTop="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:contentDescription="Image" />
+
+            <TextView
+                android:id="@+id/textview_monster_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{monster.name ?? defaultText}"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/black"
+                android:textSize="@dimen/monster_title_size"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ivMonster"
+                tools:text='Dead Unicorn' />
+
+            <TextView
+                android:id="@+id/tvHp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HP"
+                android:layout_marginStart="@dimen/selected_monsters_margin"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/black"
+                android:textSize="@dimen/monster_description_size"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textview_monster_name"
+                tools:text='HP' />
+
+            <ProgressBar
+                android:id="@+id/barHp"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:progressTint="@color/dark_green"
+                android:layout_width="0dp"
+                android:layout_height="7dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvHp"
+                android:progress="@{monster.hp}"/>
+
+            <TextView
+                android:id="@+id/tvAttack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Attack"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/black"
+                android:textSize="@dimen/monster_description_size"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/barHp"
+                tools:text='Attack' />
+
+            <ProgressBar
+                android:id="@+id/barAttack"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:progressTint="@color/dark_green"
+                android:layout_width="0dp"
+                android:layout_height="7dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvAttack"
+                android:progress="@{monster.attack}"/>
+
+            <TextView
+                android:id="@+id/tvDefense"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Defense"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/black"
+                android:textSize="@dimen/monster_description_size"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/barAttack"
+                tools:text='Defense' />
+
+            <ProgressBar
+                android:id="@+id/barDefense"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:progressTint="@color/dark_green"
+                android:layout_width="0dp"
+                android:layout_height="7dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvDefense"
+                android:progress="@{monster.defense}"/>
+
+            <TextView
+                android:id="@+id/tvSpeed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Speed"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/black"
+                android:textSize="@dimen/monster_description_size"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/barDefense"
+                tools:text='Speed' />
+
+            <ProgressBar
+                android:id="@+id/barSpeed"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:progressTint="@color/dark_green"
+                android:layout_width="0dp"
+                android:layout_height="7dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvSpeed"
+                android:progress="@{monster.speed}"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+</layout>
